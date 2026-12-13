@@ -43,7 +43,7 @@ to lock a PaaS resource down to a subnet.
 ```hcl
 module "private_endpoint" {
   source  = "libre-devops/private-endpoint/azurerm"
-  version = "~> 4.0"
+  version = "~> 5.0"
 
   resource_group_id = module.rg.ids["rg-ldo-uks-prd-001"]
   location          = "uksouth"
@@ -111,15 +111,15 @@ The Requirements, Providers, Inputs, Outputs, and Resources below are generated 
 ## Requirements
 
 | Name | Version |
-|------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9.0, < 2.0.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.0.0, < 5.0.0 |
+| ---- | ------- |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.17.0, < 2.0.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 5.0.0, < 6.0.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.0.0, < 5.0.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 5.0.0, < 6.0.0 |
 
 ## Modules
 
@@ -128,7 +128,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_application_security_group.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/application_security_group) | resource |
 | [azurerm_private_endpoint.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
 | [azurerm_private_endpoint_application_security_group_association.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint_application_security_group_association) | resource |
@@ -136,7 +136,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_location"></a> [location](#input\_location) | Azure region for the private endpoints. | `string` | n/a | yes |
 | <a name="input_private_dns_zone_ids"></a> [private\_dns\_zone\_ids](#input\_private\_dns\_zone\_ids) | Map of subresource name (for example vault, blob, file, sqlServer) to the private DNS zone resource id to use for it (typically your hub's private DNS zones). Used to auto-resolve a private endpoint's DNS zone group when auto\_dns\_zone\_group is true. | `map(string)` | `{}` | no |
 | <a name="input_private_endpoints"></a> [private\_endpoints](#input\_private\_endpoints) | Private endpoints to create, keyed by a logical name.<br/><br/>name defaults to pep-<subresource>-<target resource> (the target resource name is parsed from the<br/>connection id) and custom\_network\_interface\_name to nic-pep-<...>.<br/><br/>DNS: give private\_dns\_zone\_group explicitly, or set auto\_dns\_zone\_group = true to look the zone id up<br/>by subresource from the module-level private\_dns\_zone\_ids map. Set create\_asg = true to also create an<br/>application security group and associate the endpoint with it. | <pre>map(object({<br/>    subnet_id                     = string<br/>    name                          = optional(string)<br/>    custom_network_interface_name = optional(string)<br/>    auto_dns_zone_group           = optional(bool, false)<br/>    create_asg                    = optional(bool, false)<br/>    asg_name                      = optional(string)<br/><br/>    private_service_connection = object({<br/>      name                              = optional(string)<br/>      is_manual_connection              = optional(bool, false)<br/>      private_connection_resource_id    = optional(string)<br/>      private_connection_resource_alias = optional(string)<br/>      subresource_names                 = optional(list(string))<br/>      # A private link service target takes NO subresource names (it is the one target kind<br/>      # without groupIds); set this instead of subresource_names to state the intent.<br/>      is_private_link_service = optional(bool, false)<br/>      request_message         = optional(string)<br/>    })<br/><br/>    private_dns_zone_group = optional(object({<br/>      name                 = optional(string, "default")<br/>      private_dns_zone_ids = list(string)<br/>    }))<br/><br/>    ip_configurations = optional(list(object({<br/>      name               = string<br/>      private_ip_address = string<br/>      subresource_name   = optional(string)<br/>      member_name        = optional(string)<br/>    })), [])<br/>  }))</pre> | `{}` | no |
@@ -146,7 +146,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_application_security_group_ids"></a> [application\_security\_group\_ids](#output\_application\_security\_group\_ids) | Map of endpoint key to the application security group id (only endpoints with create\_asg). |
 | <a name="output_ids"></a> [ids](#output\_ids) | Map of endpoint key to the private endpoint id. |
 | <a name="output_ids_zipmap"></a> [ids\_zipmap](#output\_ids\_zipmap) | Map of endpoint key to a { name, id } object, for passing where both are needed together. |
